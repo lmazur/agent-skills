@@ -1,0 +1,37 @@
+---
+interface Props {
+  href: string
+  customer: string
+  quote: string
+  attribution?: string
+  metric?: { value: string; label: string }
+}
+
+const { href, customer, quote, attribution, metric } = Astro.props
+---
+
+<a
+  href={href}
+  class="group block rounded-xl border border-[color:var(--color-line)] p-8 hover:border-[color:var(--color-accent)] transition-colors bg-[color:var(--color-panel)]"
+>
+  <p class="eyebrow mb-6">{customer}</p>
+
+  <blockquote class="font-serif text-2xl leading-snug tracking-tight text-balance">
+    “{quote}”
+  </blockquote>
+
+  {attribution && (
+    <p class="mt-6 text-sm text-[color:var(--color-mute)]">— {attribution}</p>
+  )}
+
+  {metric && (
+    <div class="mt-8 pt-6 border-t border-[color:var(--color-line)] flex items-baseline gap-3">
+      <p class="font-serif text-4xl tracking-tight leading-none">{metric.value}</p>
+      <p class="eyebrow">{metric.label}</p>
+    </div>
+  )}
+
+  <p class="mt-8 text-sm text-[color:var(--color-mute)] group-hover:text-[color:var(--color-accent)] transition-colors">
+    Read the story →
+  </p>
+</a>

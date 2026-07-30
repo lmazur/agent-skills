@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content'
+import CaseStudyCard from '~/components/CaseStudyCard.astro'
+import InteractiveDemo from '~/components/InteractiveDemo.astro'
+import NumbersStrip from '~/components/NumbersStrip.astro'
+import Thesis from '~/components/Thesis.astro'
+import Page from '~/layouts/Page.astro'
+
+const customers = (await getCollection('customers', ({ data }) => !data.draft)).slice(0, 2)
+const writing = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf())
+  .slice(0, 3)
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
+---
+
+<Page>
+  <Thesis
+    eyebrow="HFA Group"
+    headline="A serious sentence about what we do, unafraid of a period."
+    supporting="A shorter follow-up that gives the reader one concrete reason to keep reading — a proof point, a differentiator, a promise you'll defend on the next scroll."
+    cta={{ href: '/product', label: 'See the product' }}
+    secondaryCta={{ href: '/writing', label: 'Read our writing' }}
+  />
+
+  <NumbersStrip
+    eyebrow="Where we stand"
+    metrics={[
+      { value: '98', unit: '%', label: 'Customer retention' },
+      { value: '4.2', unit: 's', label: 'Median p95 latency' },
+      { value: '340', unit: 'M+', label: 'Events processed / day' },
+      { value: '2018', label: 'Shipping since' },
+    ]}
+  />
+
+  <InteractiveDemo
+    eyebrow="Feel it, don't read it"
+    title="A small interactive moment goes here."
+    subtitle="Whatever the product actually does — a live rate calculator, a diff view, a chart that responds to a slider — belongs in this panel. This placeholder proves the shape."
+  />
+
+  <section class="container-wide py-24 rule-top">
+    <div class="flex items-baseline justify-between mb-12">
+      <div>
+        <p class="eyebrow mb-4">In the wild</p>
+        <h2 class="display-section">Customers on the record.</h2>
+      </div>
+      <a href="/customers" class="hidden md:inline text-sm text-[color:var(--color-mute)] hover:text-[color:var(--color-accent)]">
+        All customer stories →
+      </a>
+    </div>
+    <div class="grid gap-6 md:grid-cols-2">
+      {customers.map((c) => (
+        <CaseStudyCard
+          href={`/customers/${c.id}`}
+          customer={c.data.customer}
+          quote={c.data.quote?.text ?? c.data.headline}
+          attribution={c.data.quote?.attribution}
+          metric={c.data.metric}
+        />
+      ))}
+    </div>
+  </section>
+
+  <section class="container-wide py-24 rule-top">
+    <div class="flex items-baseline justify-between mb-12">
+      <div>
+        <p class="eyebrow mb-4">Writing</p>
+        <h2 class="display-section">Notes from the workshop.</h2>
+      </div>
+      <a href="/writing" class="hidden md:inline text-sm text-[color:var(--color-mute)] hover:text-[color:var(--color-accent)]">
+        All posts →
+      </a>
+    </div>
+    <ul class="divide-y divide-[color:var(--color-line)]">
+      {writing.map((post) => (
+        <li>
+          <a
+            href={`/writing/${post.id}`}
+            class="grid gap-4 md:grid-cols-[8rem_1fr_auto] items-baseline py-6 group"
+          >
+            <time datetime={post.data.publishedAt.toISOString()} class="font-mono text-xs text-[color:var(--color-mute)]">
+              {fmt(post.data.publishedAt)}
+            </time>
+            <div>
+              <h3 class="font-serif text-2xl tracking-tight group-hover:text-[color:var(--color-accent)] transition-colors">
+                {post.data.title}
+              </h3>
+              <p class="mt-1 text-sm text-[color:var(--color-mute)] max-w-2xl">{post.data.description}</p>
+            </div>
+            <span class="hidden md:inline text-sm text-[color:var(--color-mute)] group-hover:text-[color:var(--color-accent)]">Read →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="container-wide py-32 rule-top">
+    <div class="grid gap-8 md:grid-cols-[1.4fr_1fr] items-end">
+      <h2 class="display-section text-balance">
+        If any of this rhymes with a problem you're chewing on, get in touch.
+      </h2>
+      <div>
+        <a
+          href="/contact"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[color:var(--color-accent)] text-[color:var(--color-accent-ink)] font-medium hover:opacity-90 transition-opacity"
+        >
+          Start a conversation
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Page>

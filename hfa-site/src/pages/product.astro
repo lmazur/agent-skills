@@ -1,0 +1,58 @@
+---
+import InteractiveDemo from '~/components/InteractiveDemo.astro'
+import Thesis from '~/components/Thesis.astro'
+import Page from '~/layouts/Page.astro'
+
+const pillars = [
+  {
+    title: 'Fast by construction',
+    body: 'The product is fast because slow was ruled out at the architecture level, not patched afterwards.',
+  },
+  {
+    title: 'Honest defaults',
+    body: 'The out-of-box configuration is the one we would actually pick — not the one that maximizes options.',
+  },
+  {
+    title: 'Small surface, deep support',
+    body: 'Fewer knobs, more considered ones. Every option is one we can defend in a design review.',
+  },
+]
+---
+
+<Page title="Product" description="What the product does, and why the shape is the shape.">
+  <Thesis
+    eyebrow="Product"
+    headline="What we built, and why the shape is the shape."
+    supporting="A page for the reader who wants specifics: the problem, the primitives we chose, and the constraints we refused to relax."
+    cta={{ href: '/contact', label: 'Talk to us' }}
+  />
+
+  <section class="container-wide py-24 rule-top">
+    <div class="grid gap-16 md:grid-cols-3">
+      {pillars.map((p) => (
+        <div>
+          <p class="font-mono text-xs text-[color:var(--color-mute)] mb-3">— principle</p>
+          <h2 class="font-serif text-2xl tracking-tight mb-4">{p.title}</h2>
+          <p class="text-[color:var(--color-mute)] leading-relaxed">{p.body}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <InteractiveDemo
+    eyebrow="What it looks like"
+    title="A working screenshot beats a marketing render."
+    subtitle="Swap this placeholder for a Storybook embed, a live playground, or an animated screencap of the actual product."
+  />
+
+  <section class="container-wide py-24 rule-top">
+    <h2 class="display-section max-w-3xl text-balance">
+      Placeholder: a technical explainer section, prose or diagram.
+    </h2>
+    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-[color:var(--color-mute)]">
+      This is the spot for an honest architecture drawing, a benchmark
+      table, or a story about a design trade-off that a technical reader
+      will notice you nailed. Replace with real content when ready.
+    </p>
+  </section>
+</Page>

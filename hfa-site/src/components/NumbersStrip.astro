@@ -1,0 +1,29 @@
+---
+interface Metric {
+  value: string
+  unit?: string
+  label: string
+}
+
+interface Props {
+  metrics: Metric[]
+  eyebrow?: string
+}
+
+const { metrics, eyebrow } = Astro.props
+---
+
+<section class="container-wide py-24 rule-top">
+  {eyebrow && <p class="eyebrow mb-10">{eyebrow}</p>}
+  <dl class="grid gap-y-10 gap-x-8 md:grid-cols-4">
+    {metrics.map((m) => (
+      <div class="flex flex-col">
+        <dt class="eyebrow order-2 mt-2">{m.label}</dt>
+        <dd class="order-1 font-serif text-5xl md:text-6xl tracking-tight leading-none">
+          {m.value}
+          {m.unit && <span class="ml-1 text-2xl text-[color:var(--color-mute)]">{m.unit}</span>}
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>

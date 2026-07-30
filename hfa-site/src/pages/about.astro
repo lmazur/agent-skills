@@ -1,0 +1,41 @@
+---
+import Thesis from '~/components/Thesis.astro'
+import Page from '~/layouts/Page.astro'
+---
+
+<Page title="About" description="Who we are, what we believe, and what we won't do.">
+  <Thesis
+    eyebrow="About"
+    headline="Small team. Opinionated. Playing a long game."
+    supporting="A short paragraph about founding story, current size, where you're based, and the shape of the team. One or two sentences is enough — say something the reader couldn't have guessed."
+  />
+
+  <section class="container-wide py-24 rule-top grid gap-16 md:grid-cols-2">
+    <div>
+      <p class="eyebrow mb-4">What we believe</p>
+      <ul class="space-y-6 text-lg leading-relaxed">
+        <li>Placeholder belief #1 — say it in a full sentence with a period.</li>
+        <li>Placeholder belief #2 — one that a competitor would flinch to publish.</li>
+        <li>Placeholder belief #3 — one you'd defend in a hiring loop.</li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow mb-4">What we won't do</p>
+      <ul class="space-y-6 text-lg leading-relaxed text-[color:var(--color-mute)]">
+        <li>Placeholder anti-goal #1 — the kind you'd turn down revenue over.</li>
+        <li>Placeholder anti-goal #2 — a shortcut you refuse to take.</li>
+        <li>Placeholder anti-goal #3 — a customer you won't serve.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="container-wide py-24 rule-top">
+    <p class="eyebrow mb-6">People</p>
+    <p class="max-w-2xl text-lg leading-relaxed text-[color:var(--color-mute)]">
+      Replace this with a real people section when you're ready — grid
+      of portraits and one-line bios, or a single group photo with names
+      underneath. Skip if you'd rather stay quiet on this.
+    </p>
+  </section>
+</Page>

@@ -1,0 +1,68 @@
+---
+interface Props {
+  eyebrow?: string
+  title: string
+  subtitle?: string
+}
+
+const { eyebrow, title, subtitle } = Astro.props
+---
+
+<section class="container-wide py-24 rule-top">
+  {eyebrow && <p class="eyebrow mb-6">{eyebrow}</p>}
+  <div class="grid gap-12 md:grid-cols-[1fr_1.4fr] md:items-end">
+    <div>
+      <h2 class="display-section text-balance">{title}</h2>
+      {subtitle && (
+        <p class="mt-6 text-lg leading-relaxed text-[color:var(--color-mute)] max-w-md">
+          {subtitle}
+        </p>
+      )}
+    </div>
+
+    <div
+      class="relative aspect-[4/3] rounded-xl border border-[color:var(--color-line)] bg-[color:var(--color-panel)] overflow-hidden group"
+      data-demo-root
+    >
+      <div class="absolute inset-0 grid place-items-center">
+        <div class="relative">
+          <div
+            class="w-56 h-56 rounded-full bg-[color:var(--color-accent)] opacity-70 blur-2xl transition-transform duration-500 group-hover:scale-125"
+            aria-hidden="true"
+          ></div>
+          <p
+            class="absolute inset-0 grid place-items-center text-center font-serif text-3xl tracking-tight text-[color:var(--color-ink)] mix-blend-difference"
+          >
+            [ replace me ]
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), oklch(from var(--color-accent) l c h / 0.08), transparent 60%);"
+        data-demo-glow
+      ></div>
+
+      <div class="absolute left-4 bottom-4 font-mono text-[10px] tracking-widest uppercase text-[color:var(--color-mute)]">
+        interactive demo placeholder
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const wire = () => {
+    for (const root of document.querySelectorAll<HTMLElement>('[data-demo-root]')) {
+      const glow = root.querySelector<HTMLElement>('[data-demo-glow]')
+      if (!glow) continue
+      root.addEventListener('pointermove', (e) => {
+        const r = root.getBoundingClientRect()
+        glow.style.setProperty('--mx', `${e.clientX - r.left}px`)
+        glow.style.setProperty('--my', `${e.clientY - r.top}px`)
+      })
+    }
+  }
+  wire()
+  document.addEventListener('astro:page-load', wire)
+</script>

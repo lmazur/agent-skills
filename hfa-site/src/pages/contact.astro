@@ -1,0 +1,88 @@
+---
+import Thesis from '~/components/Thesis.astro'
+import Page from '~/layouts/Page.astro'
+import { siteMeta } from '~/lib/tokens'
+---
+
+<Page title="Contact" description="A short note beats a long form. Here's how to reach us.">
+  <Thesis
+    eyebrow="Contact"
+    headline="A short note beats a long form."
+    supporting="Tell us who you are and what you're trying to do. We answer email in a day or two."
+  />
+
+  <section class="container-wide py-24 rule-top grid gap-16 md:grid-cols-2">
+    <div>
+      <p class="eyebrow mb-4">General</p>
+      <a
+        href={`mailto:${siteMeta.emailContact}`}
+        class="font-serif text-3xl md:text-4xl tracking-tight hover:text-[color:var(--color-accent)]"
+      >
+        {siteMeta.emailContact}
+      </a>
+      <p class="mt-6 text-[color:var(--color-mute)] leading-relaxed max-w-md">
+        Sales, partnerships, press, whatever. Same inbox, real humans.
+      </p>
+    </div>
+
+    <div>
+      <p class="eyebrow mb-4">Careers</p>
+      <a
+        href={`mailto:${siteMeta.emailCareers}`}
+        class="font-serif text-3xl md:text-4xl tracking-tight hover:text-[color:var(--color-accent)]"
+      >
+        {siteMeta.emailCareers}
+      </a>
+      <p class="mt-6 text-[color:var(--color-mute)] leading-relaxed max-w-md">
+        Even when nothing is listed on
+        <a href="/careers" class="underline">careers</a>, we read every note.
+      </p>
+    </div>
+  </section>
+
+  <section class="container-wide py-24 rule-top max-w-2xl">
+    <p class="eyebrow mb-4">Or send us a short brief</p>
+    <form
+      class="grid gap-4"
+      method="POST"
+      action="https://formspree.io/f/PLACEHOLDER"
+    >
+      <label class="grid gap-1.5">
+        <span class="text-sm text-[color:var(--color-mute)]">Your name</span>
+        <input
+          name="name"
+          required
+          class="rounded-md border border-[color:var(--color-line)] bg-transparent px-3 py-2 focus:border-[color:var(--color-accent)] outline-none"
+        />
+      </label>
+      <label class="grid gap-1.5">
+        <span class="text-sm text-[color:var(--color-mute)]">Email</span>
+        <input
+          type="email"
+          name="email"
+          required
+          class="rounded-md border border-[color:var(--color-line)] bg-transparent px-3 py-2 focus:border-[color:var(--color-accent)] outline-none"
+        />
+      </label>
+      <label class="grid gap-1.5">
+        <span class="text-sm text-[color:var(--color-mute)]">What are you trying to do?</span>
+        <textarea
+          name="message"
+          rows="6"
+          required
+          class="rounded-md border border-[color:var(--color-line)] bg-transparent px-3 py-2 focus:border-[color:var(--color-accent)] outline-none resize-y"
+        ></textarea>
+      </label>
+      <button
+        type="submit"
+        class="justify-self-start inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[color:var(--color-accent)] text-[color:var(--color-accent-ink)] font-medium hover:opacity-90 transition-opacity"
+      >
+        Send
+        <span aria-hidden="true">→</span>
+      </button>
+      <p class="text-xs text-[color:var(--color-mute)]">
+        Form endpoint is a placeholder — swap the Formspree URL (or wire your own) before shipping.
+      </p>
+    </form>
+  </section>
+</Page>

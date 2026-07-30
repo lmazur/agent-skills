@@ -1,0 +1,22 @@
+---
+import { getCollection, render } from 'astro:content'
+import Essay from '~/layouts/Essay.astro'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft)
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+---
+
+<Essay
+  title={post.data.title}
+  description={post.data.description}
+  publishedAt={post.data.publishedAt}
+  updatedAt={post.data.updatedAt}
+  readingMinutes={post.data.readingMinutes}
+>
+  <Content />
+</Essay>

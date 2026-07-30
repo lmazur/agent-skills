@@ -1,0 +1,58 @@
+---
+import '~/styles/globals.css'
+import { ClientRouter } from 'astro:transitions'
+import { siteMeta } from '~/lib/tokens'
+
+interface Props {
+  title?: string
+  description?: string
+  ogImage?: string
+  noIndex?: boolean
+}
+
+const {
+  title,
+  description = siteMeta.description,
+  ogImage = '/og-default.png',
+  noIndex = false,
+} = Astro.props
+
+const fullTitle = title ? `${title} — ${siteMeta.name}` : `${siteMeta.name} — ${siteMeta.tagline}`
+const canonical = new URL(Astro.url.pathname, Astro.site ?? siteMeta.url).toString()
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site ?? siteMeta.url).toString()} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${siteMeta.name} — Writing`} href="/writing/rss.xml" />
+
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme')
+        if (stored === 'light' || stored === 'dark') {
+          document.documentElement.dataset.theme = stored
+        }
+      })()
+    </script>
+
+    <ClientRouter />
+  </head>
+  <body class="min-h-dvh flex flex-col">
+    <slot />
+  </body>
+</html>

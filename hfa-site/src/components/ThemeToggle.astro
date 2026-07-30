@@ -1,0 +1,47 @@
+---
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label="Toggle color theme"
+  class="w-8 h-8 grid place-items-center rounded-md border border-[color:var(--color-line)] hover:border-[color:var(--color-accent)] transition-colors"
+>
+  <svg data-icon-sun xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
+  </svg>
+  <svg data-icon-moon xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+</button>
+
+<script>
+  const apply = (mode: 'light' | 'dark') => {
+    document.documentElement.dataset.theme = mode
+    document.querySelectorAll<HTMLElement>('[data-icon-sun]').forEach((el) =>
+      el.classList.toggle('hidden', mode === 'dark'),
+    )
+    document.querySelectorAll<HTMLElement>('[data-icon-moon]').forEach((el) =>
+      el.classList.toggle('hidden', mode === 'light'),
+    )
+  }
+
+  const init = () => {
+    const stored = localStorage.getItem('theme') as 'light' | 'dark' | null
+    const initial =
+      stored ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+    apply(initial)
+
+    for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+        localStorage.setItem('theme', next)
+        apply(next)
+      })
+    }
+  }
+
+  init()
+  document.addEventListener('astro:page-load', init)
+</script>

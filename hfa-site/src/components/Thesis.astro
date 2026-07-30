@@ -1,0 +1,42 @@
+---
+interface Props {
+  eyebrow?: string
+  headline: string
+  supporting?: string
+  cta?: { href: string; label: string }
+  secondaryCta?: { href: string; label: string }
+}
+
+const { eyebrow, headline, supporting, cta, secondaryCta } = Astro.props
+---
+
+<section class="container-wide pt-32 pb-24 md:pt-40 md:pb-32">
+  {eyebrow && <p class="eyebrow mb-8">{eyebrow}</p>}
+  <h1 class="display-hero text-balance max-w-5xl">{headline}</h1>
+  {supporting && (
+    <p class="mt-10 max-w-2xl text-xl leading-relaxed text-[color:var(--color-mute)]">
+      {supporting}
+    </p>
+  )}
+  {(cta || secondaryCta) && (
+    <div class="mt-12 flex flex-wrap gap-4 items-center">
+      {cta && (
+        <a
+          href={cta.href}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[color:var(--color-accent)] text-[color:var(--color-accent-ink)] font-medium hover:opacity-90 transition-opacity"
+        >
+          {cta.label}
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
+      {secondaryCta && (
+        <a
+          href={secondaryCta.href}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[color:var(--color-line)] hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)] transition-colors"
+        >
+          {secondaryCta.label}
+        </a>
+      )}
+    </div>
+  )}
+</section>

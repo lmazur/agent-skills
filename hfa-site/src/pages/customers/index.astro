@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content'
+import CaseStudyCard from '~/components/CaseStudyCard.astro'
+import Thesis from '~/components/Thesis.astro'
+import Page from '~/layouts/Page.astro'
+
+const stories = (await getCollection('customers', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+)
+---
+
+<Page title="Customers" description="Real deployments, real numbers, real names.">
+  <Thesis
+    eyebrow="Customers"
+    headline="Real deployments. Real numbers. Real names."
+    supporting="A short case study belongs here for every serious customer. If we can't put a name on it, we don't put a stat on it."
+  />
+
+  <section class="container-wide py-16 rule-top">
+    <div class="grid gap-6 md:grid-cols-2">
+      {stories.map((s) => (
+        <CaseStudyCard
+          href={`/customers/${s.id}`}
+          customer={s.data.customer}
+          quote={s.data.quote?.text ?? s.data.headline}
+          attribution={s.data.quote?.attribution}
+          metric={s.data.metric}
+        />
+      ))}
+    </div>
+  </section>
+</Page>

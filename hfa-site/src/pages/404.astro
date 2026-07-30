@@ -1,0 +1,31 @@
+---
+import Page from '~/layouts/Page.astro'
+---
+
+<Page title="Not found" description="This page doesn't exist. Or it did, and we moved it." noIndex>
+  <section class="container-wide py-32 md:py-48">
+    <p class="font-mono text-xs text-[color:var(--color-mute)] mb-8">404</p>
+    <h1 class="display-hero max-w-3xl text-balance">
+      That page isn't here.
+    </h1>
+    <p class="mt-8 max-w-xl text-lg leading-relaxed text-[color:var(--color-mute)]">
+      Either it never existed, or we moved it and forgot to leave a note.
+      Try the homepage, or the writing archive.
+    </p>
+    <div class="mt-12 flex flex-wrap gap-4">
+      <a
+        href="/"
+        class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-[color:var(--color-accent)] text-[color:var(--color-accent-ink)] font-medium hover:opacity-90 transition-opacity"
+      >
+        Homepage
+        <span aria-hidden="true">→</span>
+      </a>
+      <a
+        href="/writing"
+        class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[color:var(--color-line)] hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)] transition-colors"
+      >
+        Writing
+      </a>
+    </div>
+  </section>
+</Page>

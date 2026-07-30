@@ -1,0 +1,57 @@
+---
+import Thesis from '~/components/Thesis.astro'
+import Page from '~/layouts/Page.astro'
+import { siteMeta } from '~/lib/tokens'
+
+const roles: Array<{ title: string; location: string; href: string }> = []
+---
+
+<Page title="Careers" description="Work with us on the hard, honest version of the problem.">
+  <Thesis
+    eyebrow="Careers"
+    headline="Work with us on the hard, honest version of the problem."
+    supporting="A paragraph about what working here actually feels like — the meeting cadence you don't have, the kind of decisions you'll get to make in your first month, the kind of colleague you'll have to be."
+  />
+
+  <section class="container-wide py-24 rule-top">
+    <p class="eyebrow mb-8">Open roles</p>
+    {roles.length === 0 ? (
+      <div class="border border-dashed border-[color:var(--color-line)] rounded-xl p-12 text-center">
+        <p class="font-serif text-2xl mb-4">No open roles right now.</p>
+        <p class="text-[color:var(--color-mute)] max-w-md mx-auto mb-8">
+          We hire in waves and keep listings honest. If your work is close
+          to ours and you want us to know you exist, drop us a line.
+        </p>
+        <a
+          href={`mailto:${siteMeta.emailCareers}`}
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-[color:var(--color-line)] hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)] transition-colors"
+        >
+          {siteMeta.emailCareers}
+        </a>
+      </div>
+    ) : (
+      <ul class="divide-y divide-[color:var(--color-line)]">
+        {roles.map((role) => (
+          <li>
+            <a href={role.href} class="grid gap-4 md:grid-cols-[1fr_auto_auto] items-baseline py-6 group">
+              <h3 class="font-serif text-2xl tracking-tight group-hover:text-[color:var(--color-accent)]">
+                {role.title}
+              </h3>
+              <p class="text-sm text-[color:var(--color-mute)]">{role.location}</p>
+              <span class="text-sm group-hover:text-[color:var(--color-accent)]">Apply →</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    )}
+  </section>
+
+  <section class="container-wide py-24 rule-top max-w-3xl">
+    <p class="eyebrow mb-4">How we hire</p>
+    <ol class="space-y-6 text-lg leading-relaxed text-[color:var(--color-mute)]">
+      <li><span class="text-[color:var(--color-ink)] font-medium">1. First conversation.</span> Thirty minutes, no test. We talk about what you've built and what you'd want to build.</li>
+      <li><span class="text-[color:var(--color-ink)] font-medium">2. Work sample.</span> A scoped project we pay for, done on your schedule.</li>
+      <li><span class="text-[color:var(--color-ink)] font-medium">3. Team day.</span> You spend time with the people you'd work with. You leave with an offer or a clear no.</li>
+    </ol>
+  </section>
+</Page>

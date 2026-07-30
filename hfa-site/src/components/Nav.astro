@@ -1,0 +1,42 @@
+---
+import { nav, siteMeta } from '~/lib/tokens'
+import ThemeToggle from './ThemeToggle.astro'
+
+const pathname = Astro.url.pathname
+---
+
+<header class="sticky top-0 z-50 backdrop-blur-md bg-[color:var(--color-paper)]/70 border-b border-[color:var(--color-line)]">
+  <div class="container-wide flex items-center justify-between h-14">
+    <a href="/" class="font-serif text-lg tracking-tight hover:text-[color:var(--color-accent)]" aria-label={`${siteMeta.name} home`}>
+      {siteMeta.name}
+    </a>
+
+    <nav aria-label="Primary" class="hidden md:flex items-center gap-8 text-sm">
+      {nav.map((item) => {
+        const active = pathname === item.href || pathname.startsWith(`${item.href}/`)
+        return (
+          <a
+            href={item.href}
+            class:list={[
+              'transition-colors',
+              active ? 'text-[color:var(--color-ink)]' : 'text-[color:var(--color-mute)] hover:text-[color:var(--color-ink)]',
+            ]}
+            aria-current={active ? 'page' : undefined}
+          >
+            {item.label}
+          </a>
+        )
+      })}
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <ThemeToggle />
+      <a
+        href="/contact"
+        class="hidden sm:inline-flex items-center gap-2 text-sm px-3 py-1.5 rounded-md border border-[color:var(--color-line)] hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)] transition-colors"
+      >
+        Contact
+      </a>
+    </div>
+  </div>
+</header>
